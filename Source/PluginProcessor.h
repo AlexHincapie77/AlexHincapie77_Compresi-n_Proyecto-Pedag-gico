@@ -115,7 +115,7 @@ private:
     std::atomic<float> inputGainDb { 0.0f };
     std::atomic<float> outputGainDb { 0.0f };
     std::atomic<float> globalMix { 1.0f };
-    std::atomic<float> limiterCeilingDb { -1.0f };
+    std::atomic<float> limiterCeilingDb { -3.0f };
     std::atomic<bool>  globalBypass { false };
     std::atomic<bool>  autoGainEnabled { false };  // v1.2
 
@@ -129,7 +129,8 @@ private:
     std::atomic<float> outputLevelDb { -100.0f };
     std::atomic<float> totalGrDb { 0.0f };
 
-    float limiterCeilingLinear { 0.891f };
+    // 10^(-3/20) = 0.7079 — consistente con limiterCeilingDb default de -3 dB
+    float limiterCeilingLinear { 0.7079f };
 
     std::atomic<int> currentPreset { 0 };
 

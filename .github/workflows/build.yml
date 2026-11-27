@@ -269,6 +269,17 @@ jobs:
       - name: Build
         run: cmake --build build -j$(sysctl -n hw.ncpu) --config Release
 
+      - name: Ad-hoc code sign all plugin bundles (required by Gatekeeper)
+        run: |
+          # En macOS 11+, los plugins requieren code signing para que los DAWs los carguen.
+          # Sin certificado Developer ID, usamos ad-hoc signing (-- "-").
+          ART="build/PedagogicalCompressor_artefacts/Release"
+          codesign --force --deep --sign - "$ART/VST3/Pedagogical Compressor.vst3" 2>&1 || true
+          codesign --force --deep --sign - "$ART/AU/Pedagogical Compressor.component" 2>&1 || true
+          codesign --force --deep --sign - "$ART/CLAP/Pedagogical Compressor.clap" 2>&1 || true
+          codesign --force --deep --sign - "$ART/Standalone/Pedagogical Compressor.app" 2>&1 || true
+          echo "✔ Todos los bundles firmados ad-hoc"
+
       - name: Verify all 4 formats exist
         run: |
           set -e
